@@ -1,0 +1,2434 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>cloudflare: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/access.go (91.8%)</option>
+				
+				<option value="file1">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/botmanagement.go (75.0%)</option>
+				
+				<option value="file2">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/cache.go (75.0%)</option>
+				
+				<option value="file3">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/config/env.go (100.0%)</option>
+				
+				<option value="file4">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/ddos.go (75.0%)</option>
+				
+				<option value="file5">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/dns.go (90.5%)</option>
+				
+				<option value="file6">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/dnssec.go (85.7%)</option>
+				
+				<option value="file7">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/edgeprotection.go (86.8%)</option>
+				
+				<option value="file8">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/notifications.go (80.0%)</option>
+				
+				<option value="file9">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/optimization.go (71.4%)</option>
+				
+				<option value="file10">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/pulumi.go (100.0%)</option>
+				
+				<option value="file11">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/ratelimit.go (85.7%)</option>
+				
+				<option value="file12">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/redirects.go (85.7%)</option>
+				
+				<option value="file13">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/tls.go (74.3%)</option>
+				
+				<option value="file14">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/transform.go (75.0%)</option>
+				
+				<option value="file15">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/tunnel.go (90.5%)</option>
+				
+				<option value="file16">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/urlnormalization.go (75.0%)</option>
+				
+				<option value="file17">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/waf.go (75.0%)</option>
+				
+				<option value="file18">github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare/wafpaths.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">no coverage</span>
+				<span class="cov1">low coverage</span>
+				<span class="cov2">*</span>
+				<span class="cov3">*</span>
+				<span class="cov4">*</span>
+				<span class="cov5">*</span>
+				<span class="cov6">*</span>
+				<span class="cov7">*</span>
+				<span class="cov8">*</span>
+				<span class="cov9">*</span>
+				<span class="cov10">high coverage</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+const (
+        accessApplicationType   = "self_hosted"
+        accessDestinationPublic = "public"
+        accessDecisionAllow     = "allow"
+        // "Service Auth" action: authenticates service tokens without an IdP login.
+        // See: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/
+        accessDecisionServiceAuth    = "non_identity"
+        defaultAccessSessionDuration = "24h"
+)
+
+// accessResources groups the Access resources created for an upstream.
+type accessResources struct {
+        application   *cloudflare.ZeroTrustAccessApplication
+        policies      []*cloudflare.ZeroTrustAccessPolicy
+        serviceTokens []*cloudflare.ZeroTrustAccessServiceToken
+}
+
+// createAccessApplication puts a Cloudflare Access self-hosted application in front of an upstream.
+// See: https://www.pulumi.com/registry/packages/cloudflare/api-docs/zerotrustaccessapplication/
+func (e *EdgeProtection) createAccessApplication(ctx *pulumi.Context, upstream Upstream) (*accessResources, error) <span class="cov7" title="5">{
+        name := upstreamRecordName(upstream)
+        accountID := pulumi.String(e.CloudflareZone.CloudflareAccountID)
+        resources := &amp;accessResources{}
+
+        // Identity policy: allowed emails and email domains
+        userIncludes := make(cloudflare.ZeroTrustAccessPolicyIncludeArray, 0, len(upstream.Access.AllowedEmails)+len(upstream.Access.AllowedEmailDomains))
+        for _, email := range upstream.Access.AllowedEmails </span><span class="cov7" title="4">{
+                userIncludes = append(userIncludes, cloudflare.ZeroTrustAccessPolicyIncludeArgs{
+                        Email: &amp;cloudflare.ZeroTrustAccessPolicyIncludeEmailArgs{Email: pulumi.String(email)},
+                })
+        }</span>
+        <span class="cov7" title="5">for _, domain := range upstream.Access.AllowedEmailDomains </span><span class="cov1" title="1">{
+                userIncludes = append(userIncludes, cloudflare.ZeroTrustAccessPolicyIncludeArgs{
+                        EmailDomain: &amp;cloudflare.ZeroTrustAccessPolicyIncludeEmailDomainArgs{Domain: pulumi.String(domain)},
+                })
+        }</span>
+        <span class="cov7" title="5">if len(userIncludes) &gt; 0 </span><span class="cov7" title="5">{
+                policyName := e.NewResourceName(fmt.Sprintf("access-%s-users", name), "zt", 63)
+                policy, err := cloudflare.NewZeroTrustAccessPolicy(ctx, policyName, &amp;cloudflare.ZeroTrustAccessPolicyArgs{
+                        AccountId: accountID,
+                        Name:      pulumi.String(policyName),
+                        Decision:  pulumi.String(accessDecisionAllow),
+                        Includes:  userIncludes,
+                }, pulumi.Parent(e))
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to create access users policy for %s: %w", upstream.DomainURL, err)
+                }</span>
+                <span class="cov7" title="5">resources.policies = append(resources.policies, policy)</span>
+        }
+
+        // Service Auth policy: machine-to-machine service tokens
+        <span class="cov7" title="5">if len(upstream.Access.ServiceTokens) &gt; 0 </span><span class="cov5" title="3">{
+                tokenIncludes := make(cloudflare.ZeroTrustAccessPolicyIncludeArray, 0, len(upstream.Access.ServiceTokens))
+                for _, tokenName := range upstream.Access.ServiceTokens </span><span class="cov5" title="3">{
+                        resourceName := e.NewResourceName(fmt.Sprintf("access-%s-%s", name, tokenName), "zt-token", 63)
+                        serviceToken, err := cloudflare.NewZeroTrustAccessServiceToken(ctx, resourceName, &amp;cloudflare.ZeroTrustAccessServiceTokenArgs{
+                                AccountId: accountID,
+                                Name:      pulumi.String(resourceName),
+                        }, pulumi.Parent(e))
+                        if err != nil </span><span class="cov0" title="0">{
+                                return nil, fmt.Errorf("failed to create access service token %s for %s: %w", tokenName, upstream.DomainURL, err)
+                        }</span>
+                        <span class="cov5" title="3">resources.serviceTokens = append(resources.serviceTokens, serviceToken)
+
+                        tokenIncludes = append(tokenIncludes, cloudflare.ZeroTrustAccessPolicyIncludeArgs{
+                                ServiceToken: &amp;cloudflare.ZeroTrustAccessPolicyIncludeServiceTokenArgs{TokenId: serviceToken.ID()},
+                        })</span>
+                }
+
+                <span class="cov5" title="3">policyName := e.NewResourceName(fmt.Sprintf("access-%s-services", name), "zt", 63)
+                policy, err := cloudflare.NewZeroTrustAccessPolicy(ctx, policyName, &amp;cloudflare.ZeroTrustAccessPolicyArgs{
+                        AccountId: accountID,
+                        Name:      pulumi.String(policyName),
+                        Decision:  pulumi.String(accessDecisionServiceAuth),
+                        Includes:  tokenIncludes,
+                }, pulumi.Parent(e))
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to create access service auth policy for %s: %w", upstream.DomainURL, err)
+                }</span>
+                <span class="cov5" title="3">resources.policies = append(resources.policies, policy)</span>
+        }
+
+        <span class="cov7" title="5">appPolicies := make(cloudflare.ZeroTrustAccessApplicationPolicyArray, 0, len(resources.policies))
+        for i, policy := range resources.policies </span><span class="cov10" title="8">{
+                appPolicies = append(appPolicies, cloudflare.ZeroTrustAccessApplicationPolicyArgs{
+                        Id:         policy.ID(),
+                        Precedence: pulumi.Int(i + 1),
+                })
+        }</span>
+
+        <span class="cov7" title="5">sessionDuration := upstream.Access.SessionDuration
+        if sessionDuration == "" </span><span class="cov7" title="4">{
+                sessionDuration = defaultAccessSessionDuration
+        }</span>
+
+        <span class="cov7" title="5">appName := e.NewResourceName(fmt.Sprintf("access-%s", name), "zt-app", 63)
+        application, err := cloudflare.NewZeroTrustAccessApplication(ctx, appName, &amp;cloudflare.ZeroTrustAccessApplicationArgs{
+                AccountId:              accountID,
+                Name:                   pulumi.String(appName),
+                Type:                   pulumi.String(accessApplicationType),
+                Domain:                 pulumi.String(accessDomain(upstream)),
+                Destinations:           accessDestinations(upstream),
+                Policies:               appPolicies,
+                SessionDuration:        pulumi.String(sessionDuration),
+                OptionsPreflightBypass: pulumi.Bool(upstream.Access.BypassCORSPreflight),
+                AppLauncherVisible:     pulumi.Bool(false),
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create access application for %s: %w", upstream.DomainURL, err)
+        }</span>
+        <span class="cov7" title="5">resources.application = application
+
+        return resources, nil</span>
+}
+
+// accessDomain returns the application's primary domain: the hostname plus the first path, if any.
+func accessDomain(upstream Upstream) string <span class="cov7" title="5">{
+        if len(upstream.Access.Paths) == 0 </span><span class="cov4" title="2">{
+                return upstream.DomainURL
+        }</span>
+
+        <span class="cov5" title="3">return upstream.DomainURL + upstream.Access.Paths[0]</span>
+}
+
+// accessDestinations returns the public hostname (and optional paths) protected by Access.
+func accessDestinations(upstream Upstream) cloudflare.ZeroTrustAccessApplicationDestinationArray <span class="cov7" title="5">{
+        if len(upstream.Access.Paths) == 0 </span><span class="cov4" title="2">{
+                return cloudflare.ZeroTrustAccessApplicationDestinationArray{
+                        cloudflare.ZeroTrustAccessApplicationDestinationArgs{
+                                Type: pulumi.String(accessDestinationPublic),
+                                Uri:  pulumi.String(upstream.DomainURL),
+                        },
+                }
+        }</span>
+
+        <span class="cov5" title="3">destinations := make(cloudflare.ZeroTrustAccessApplicationDestinationArray, 0, len(upstream.Access.Paths))
+        for _, path := range upstream.Access.Paths </span><span class="cov5" title="3">{
+                destinations = append(destinations, cloudflare.ZeroTrustAccessApplicationDestinationArgs{
+                        Type: pulumi.String(accessDestinationPublic),
+                        Uri:  pulumi.String(upstream.DomainURL + path),
+                })
+        }</span>
+
+        <span class="cov5" title="3">return destinations</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// enableBotFightMode enables Cloudflare Bot Fight Mode for the zone.
+// Bot Fight Mode is available on the free plan and runs outside the Ruleset Engine.
+func (e *EdgeProtection) enableBotFightMode(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.BotManagement, error) <span class="cov8" title="1">{
+        botManagement, err := cloudflare.NewBotManagement(ctx, e.NewResourceName("bot-management", "security", 63), &amp;cloudflare.BotManagementArgs{
+                ZoneId:    zone.ID(),
+                FightMode: pulumi.Bool(true),
+                // Cloudflare requires JavaScript Detections when Bot Fight Mode is enabled.
+                EnableJs: pulumi.Bool(true),
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create bot management resource: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return botManagement, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package cloudflare
+
+import (
+        "fmt"
+        "strings"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// createCacheRules creates modern Ruleset for cached content (replaces legacy cache page rule).
+//
+// Uses 3 rules of the 70 under the free tier.
+func (e *EdgeProtection) createCacheRules(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, error) <span class="cov10" title="20">{
+
+        cacheRuleset, err := cloudflare.NewRuleset(ctx, e.NewResourceName("cache-ruleset", "optimization", 63), &amp;cloudflare.RulesetArgs{
+                ZoneId:      zone.ID(),
+                Name:        pulumi.String("Cache Optimization Rules"),
+                Kind:        pulumi.String("zone"),
+                Phase:       pulumi.String("http_request_cache_settings"),
+                Description: pulumi.String("Cache rules for static assets and performance optimization"),
+                Rules: cloudflare.RulesetRuleArray{
+                        // Cache everything for static assets (more specific than legacy page rule)
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action: pulumi.String("set_cache_settings"),
+                                Expression: pulumi.Sprintf("(%s)", strings.Join([]string{
+                                        `(http.request.uri.path contains ".css")`,
+                                        `(http.request.uri.path contains ".js")`,
+                                        `(http.request.uri.path contains ".jpg")`,
+                                        `(http.request.uri.path contains ".jpeg")`,
+                                        `(http.request.uri.path contains ".png")`,
+                                        `(http.request.uri.path contains ".gif")`,
+                                        `(http.request.uri.path contains ".ico")`,
+                                        `(http.request.uri.path contains ".svg")`,
+                                        `(http.request.uri.path contains ".woff")`,
+                                        `(http.request.uri.path contains ".woff2")`,
+                                        `(http.request.uri.path contains ".ttf")`,
+                                        `(http.request.uri.path contains ".eot")`,
+                                        `(http.request.uri.path contains ".pdf")`,
+                                        `(http.request.uri.path contains ".zip")`,
+                                        `(http.request.uri.path contains ".mp4")`,
+                                        `(http.request.uri.path contains ".mp3")`,
+                                        `(http.request.uri.path contains "/static/")`,
+                                        `(http.request.uri.path contains "/assets/")`,
+                                        `(http.request.uri.path contains "/public/")`,
+                                        `(http.request.uri.path contains "/fonts/")`,
+                                        `(http.request.headers["content-type"][0] eq "image/jpeg")`,
+                                        `(http.request.headers["content-type"][0] eq "image/png")`,
+                                        `(http.request.headers["content-type"][0] eq "image/gif")`,
+                                        `(http.request.headers["content-type"][0] eq "image/svg+xml")`,
+                                }, " or ")),
+                                Description: pulumi.String("Cache static assets aggressively"),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        Cache: pulumi.Bool(true),
+                                        BrowserTtl: &amp;cloudflare.RulesetRuleActionParametersBrowserTtlArgs{
+                                                Mode:    pulumi.String("override_origin"),
+                                                Default: e.BrowserCacheTTL,
+                                        },
+                                        EdgeTtl: &amp;cloudflare.RulesetRuleActionParametersEdgeTtlArgs{
+                                                Mode:    pulumi.String("override_origin"),
+                                                Default: e.EdgeCacheTTLSeconds,
+                                        },
+                                        CacheKey: &amp;cloudflare.RulesetRuleActionParametersCacheKeyArgs{
+                                                CacheByDeviceType: pulumi.Bool(false),
+                                        },
+                                        ServeStale: &amp;cloudflare.RulesetRuleActionParametersServeStaleArgs{
+                                                DisableStaleWhileUpdating: pulumi.Bool(false),
+                                        },
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+
+                        // Different cache settings for HTML pages
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action: pulumi.String("set_cache_settings"),
+                                Expression: pulumi.Sprintf("(%s)", strings.Join([]string{
+                                        `(http.request.uri.path contains ".html")`,
+                                        `(http.request.uri.path contains ".htm")`,
+                                        `(http.request.uri.path eq "/")`,
+                                        `(not http.request.uri.path contains ".")`,
+                                }, " or ")),
+                                Description: pulumi.String("Cache HTML pages with shorter TTL"),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        Cache: pulumi.Bool(true),
+                                        // TODO make me configurable
+                                        BrowserTtl: &amp;cloudflare.RulesetRuleActionParametersBrowserTtlArgs{
+                                                Mode:    pulumi.String("override_origin"),
+                                                Default: pulumi.Int(1800), // 30 minutes for browser
+                                        },
+                                        EdgeTtl: &amp;cloudflare.RulesetRuleActionParametersEdgeTtlArgs{
+                                                Mode:    pulumi.String("override_origin"),
+                                                Default: pulumi.Int(7200), // 2 hours for HTML
+                                        },
+                                        CacheKey: &amp;cloudflare.RulesetRuleActionParametersCacheKeyArgs{
+                                                CacheByDeviceType: pulumi.Bool(false),
+                                        },
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+
+                        // Bypass cache for dynamic content
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action: pulumi.String("set_cache_settings"),
+                                Expression: pulumi.Sprintf("(%s)", strings.Join([]string{
+                                        `(http.request.uri.path contains "/api/")`,
+                                        `(http.request.uri.path contains "/admin/")`,
+                                        `(http.request.uri.path contains "/login")`,
+                                        `(http.request.uri.path contains "/checkout")`,
+                                        `(http.request.uri.path contains "/cart")`,
+                                        `(http.request.method ne "GET")`,
+                                }, " or ")),
+                                Description: pulumi.String("Bypass cache for dynamic and sensitive content"),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        Cache: pulumi.Bool(true),
+                                        // TODO make me configurable
+                                        BrowserTtl: &amp;cloudflare.RulesetRuleActionParametersBrowserTtlArgs{
+                                                Mode: pulumi.String("bypass"),
+                                        },
+                                        EdgeTtl: &amp;cloudflare.RulesetRuleActionParametersEdgeTtlArgs{
+                                                Mode: pulumi.String("bypass_by_default"),
+                                        },
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+                },
+        }, pulumi.Parent(e))
+
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create cache ruleset: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return cacheRuleset, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">// Package config provides an environment config helper
+package config
+
+import (
+        "fmt"
+        "log"
+
+        "github.com/kelseyhightower/envconfig"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+
+        "github.com/davidmontoyago/pulumi-cloudflare-free-edge-protection/pkg/cloudflare"
+)
+
+// Config is a helper for loading and launching via environment variables
+// Defaults to a single backend for the upstream.
+type Config struct {
+        CloudflareAPIToken            string `envconfig:"CLOUDFLARE_API_TOKEN" required:"true"`
+        CloudflareAccountID           string `envconfig:"CLOUDFLARE_ACCOUNT_ID" required:"true"`
+        BackendURL                    string `envconfig:"BACKEND_URL" required:"true"`
+        BackendUpstreamURL            string `envconfig:"BACKEND_UPSTREAM_URL" required:"true"`
+        SecurityLevel                 string `envconfig:"SECURITY_LEVEL" default:"medium"`
+        BrowserCacheTTL               int    `envconfig:"BROWSER_CACHE_TTL" default:"14400"`
+        EdgeCacheTTLSeconds           int    `envconfig:"EDGE_CACHE_TTL_SECONDS" default:"2419200"`
+        RateLimitThreshold            int    `envconfig:"RATE_LIMIT_THRESHOLD" default:"60"`
+        RateLimitMode                 string `envconfig:"RATE_LIMIT_MODE" default:"block"`
+        TLSEncryptionMode             string `envconfig:"TLS_ENCRYPTION_MODE" default:"strict"`
+        MinTLSVersion                 string `envconfig:"MIN_TLS_VERSION" default:"1.2"`
+        AlwaysUseHTTPS                bool   `envconfig:"ALWAYS_USE_HTTPS" default:"true"`
+        TLS13Enabled                  bool   `envconfig:"TLS_13_ENABLED" default:"true"`
+        BrowserCheckEnabled           bool   `envconfig:"BROWSER_CHECK_ENABLED" default:"true"`
+        HSTSEnabled                   bool   `envconfig:"HSTS_ENABLED" default:"true"`
+        AutomaticHTTPSRewritesEnabled bool   `envconfig:"AUTOMATIC_HTTPS_REWRITES_ENABLED" default:"true"`
+        HotlinkProtectionEnabled      bool   `envconfig:"HOTLINK_PROTECTION_ENABLED" default:"false"`
+        DDoSAttackNotificationsEmail  string `envconfig:"DDOS_ATTACK_NOTIFICATIONS_EMAIL" default:""`
+}
+
+// LoadConfig loads configuration from environment variables
+// All required environment variables must be set or will cause an error
+func LoadConfig() (*Config, error) <span class="cov10" title="7">{
+        var config Config
+
+        err := envconfig.Process("", &amp;config)
+        if err != nil </span><span class="cov7" title="4">{
+                return nil, fmt.Errorf("failed to load configuration from environment variables: %w", err)
+        }</span>
+
+        <span class="cov6" title="3">log.Printf("Configuration loaded successfully:")
+        log.Printf("  Backend URL: %s", config.BackendURL)
+        log.Printf("  Backend Upstream URL: %s", config.BackendUpstreamURL)
+        log.Printf("  Security Level: %s", config.SecurityLevel)
+        log.Printf("  Rate Limit Mode: %s", config.RateLimitMode)
+        log.Printf("  Browser Cache TTL: %d seconds", config.BrowserCacheTTL)
+        log.Printf("  Edge Cache TTL: %d seconds", config.EdgeCacheTTLSeconds)
+        log.Printf("  Rate Limit Threshold: %d requests", config.RateLimitThreshold)
+        log.Printf("  TLS Encryption Mode: %s", config.TLSEncryptionMode)
+        log.Printf("  Min TLS Version: %s", config.MinTLSVersion)
+        log.Printf("  Always Use HTTPS: %t", config.AlwaysUseHTTPS)
+        log.Printf("  TLS 1.3 Enabled: %t", config.TLS13Enabled)
+        log.Printf("  Browser Check Enabled: %t", config.BrowserCheckEnabled)
+        log.Printf("  HSTS Enabled: %t", config.HSTSEnabled)
+        log.Printf("  Automatic HTTPS Rewrites Enabled: %t", config.AutomaticHTTPSRewritesEnabled)
+        log.Printf("  Hotlink Protection Enabled: %t", config.HotlinkProtectionEnabled)
+
+        return &amp;config, nil</span>
+}
+
+// ToEdgeProtectionArgs converts the config to EdgeProtectionArgs for use with the Pulumi component
+func (c *Config) ToEdgeProtectionArgs() *cloudflare.EdgeProtectionArgs <span class="cov1" title="1">{
+        args := &amp;cloudflare.EdgeProtectionArgs{
+                Upstreams: []cloudflare.Upstream{
+                        {
+                                DomainURL:        c.BackendURL,
+                                CanonicalNameURL: c.BackendUpstreamURL,
+                        },
+                },
+                CloudflareZone: cloudflare.Zone{
+                        CloudflareAccountID: c.CloudflareAccountID,
+                        Protected:           true,
+                },
+                SecurityLevel:                 pulumi.String(c.SecurityLevel),
+                BrowserCacheTTL:               pulumi.Int(c.BrowserCacheTTL),
+                EdgeCacheTTLSeconds:           pulumi.Int(c.EdgeCacheTTLSeconds),
+                RateLimitThreshold:            pulumi.Int(c.RateLimitThreshold),
+                RateLimitMode:                 pulumi.String(c.RateLimitMode),
+                TLSEncryptionMode:             pulumi.String(c.TLSEncryptionMode),
+                MinTLSVersion:                 pulumi.String(c.MinTLSVersion),
+                AlwaysUseHTTPS:                pulumi.Bool(c.AlwaysUseHTTPS),
+                TLS13Enabled:                  pulumi.Bool(c.TLS13Enabled),
+                BrowserCheckEnabled:           pulumi.Bool(c.BrowserCheckEnabled),
+                HSTSEnabled:                   pulumi.Bool(c.HSTSEnabled),
+                AutomaticHTTPSRewritesEnabled: pulumi.Bool(c.AutomaticHTTPSRewritesEnabled),
+                HotlinkProtectionEnabled:      pulumi.Bool(c.HotlinkProtectionEnabled),
+                DDoSAttackNotificationsEmail:  c.DDoSAttackNotificationsEmail,
+        }
+
+        return args
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+const (
+        // Cloudflare L7 DDoS Attack Protection Ruleset ID
+        // See: https://developers.cloudflare.com/terraform/additional-configurations/ddos-managed-rulesets/
+        ddosL7RulesetID = "4d21379b4f9f4bb088e0729962c8b3cf"
+)
+
+// createDDoSProtectionRules deploys DDoS managed protection for L7. L4 is provided by default.
+//
+// Uses 1 rules of the 70 under the free tier.
+func (e *EdgeProtection) createDDoSProtectionRules(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, error) <span class="cov10" title="20">{
+
+        // DDoS L7 Protection
+        ddosL7Ruleset, err := cloudflare.NewRuleset(ctx, e.NewResourceName("l7-ruleset", "ddos-managed", 63), &amp;cloudflare.RulesetArgs{
+                ZoneId:      zone.ID(),
+                Name:        pulumi.String("DDoS L7 Protection"),
+                Kind:        pulumi.String("zone"),
+                Phase:       pulumi.String("ddos_l7"),
+                Description: pulumi.String("Layer 7 DDoS protection"),
+                Rules: cloudflare.RulesetRuleArray{
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action:      pulumi.String("execute"),
+                                Expression:  pulumi.String("true"),
+                                Description: pulumi.String("Execute DDoS L7 Managed Ruleset"),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        Id: pulumi.String(ddosL7RulesetID),
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+                },
+        }, pulumi.Parent(e))
+
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create DDoS L7 ruleset: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return ddosL7Ruleset, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package cloudflare
+
+import (
+        "fmt"
+        "strings"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// createZone manages a Cloudflare DNS Zone with free tier plan.
+func (e *EdgeProtection) createZone(ctx *pulumi.Context) (*cloudflare.Zone, error) <span class="cov9" title="20">{
+        // Extract mydomain.com from my-app.mydomain.com
+        firstUpstream := e.Upstreams[0]
+        zoneDomainURL := firstUpstream.DomainURL[strings.Index(firstUpstream.DomainURL, ".")+1:]
+
+        zone, err := cloudflare.NewZone(ctx, e.NewResourceName("zone", "dns", 63), &amp;cloudflare.ZoneArgs{
+                Account: cloudflare.ZoneAccountArgs{
+                        Id: pulumi.String(e.CloudflareZone.CloudflareAccountID),
+                },
+                Name: pulumi.String(zoneDomainURL),
+                // Full zone management. A partial setup with CNAMEs wouldn't be enough.
+                Type: pulumi.String("full"),
+        }, pulumi.Protect(e.CloudflareZone.Protected))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create Cloudflare DNS zone: %w", err)
+        }</span>
+
+        <span class="cov9" title="20">return zone, nil</span>
+}
+
+// createDNSRecords creates DNS records pointing to backend and frontend services.
+func (e *EdgeProtection) createDNSRecords(ctx *pulumi.Context, zone *cloudflare.Zone) ([]*cloudflare.DnsRecord, error) <span class="cov9" title="20">{
+        upstreamRecords := make([]*cloudflare.DnsRecord, 0, len(e.Upstreams))
+        for _, upstream := range e.Upstreams </span><span class="cov9" title="23">{
+                recordName := upstreamRecordName(upstream)
+                recordResourceName := e.NewResourceName(fmt.Sprintf("upstream-%s", recordName), "dns", 63)
+
+                content := pulumi.String(upstream.CanonicalNameURL).ToStringOutput()
+                // Enable Cloudflare proxy for CDN + DDoS protection
+                // For first time setup, set to false until the
+                // cross-cloud DNS is resolved (E.g. In GCP Doman Mapping shows success).
+                proxied := !upstream.DisableProtection
+                if isTunnelUpstream(upstream) </span><span class="cov6" title="8">{
+                        content = tunnelCNAMETarget(e.tunnel)
+                        // Tunnel hostnames only resolve when proxied.
+                        proxied = true
+                }</span>
+
+                <span class="cov9" title="23">record, err := cloudflare.NewDnsRecord(ctx, recordResourceName, &amp;cloudflare.DnsRecordArgs{
+                        ZoneId:  zone.ID(),
+                        Name:    pulumi.String(upstream.DomainURL),
+                        Content: content,
+                        Type:    pulumi.String("CNAME"),
+                        Proxied: pulumi.Bool(proxied),
+                        Ttl:     pulumi.Float64(1), // Automatic TTL when proxied
+                }, pulumi.Parent(e), pulumi.Protect(e.CloudflareZone.Protected))
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to create upstream DNS record %s: %w", upstream.DomainURL, err)
+                }</span>
+                <span class="cov9" title="23">upstreamRecords = append(upstreamRecords, record)</span>
+        }
+
+        <span class="cov9" title="20">return upstreamRecords, nil</span>
+}
+
+// upstreamRecordName returns the first label of the upstream domain (e.g. "myapp" for "myapp.mydomain.dev").
+func upstreamRecordName(upstream Upstream) string <span class="cov10" title="28">{
+        return strings.Split(upstream.DomainURL, ".")[0]
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+const (
+        dnssecStatusActive   = "active"
+        dnssecStatusDisabled = "disabled"
+)
+
+// enableDNSSEC enables DNSSEC zone signing and returns DS record details that can
+// be exported for manual registrar updates when needed.
+func (e *EdgeProtection) enableDNSSEC(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.ZoneDnssec, error) <span class="cov10" title="20">{
+        dnssec, err := cloudflare.NewZoneDnssec(ctx, e.NewResourceName("dnssec", "dns", 63), &amp;cloudflare.ZoneDnssecArgs{
+                ZoneId: zone.ID(),
+                Status: e.DNSSECEnabled.ApplyT(func(enabled bool) string </span><span class="cov10" title="20">{
+                        if enabled </span><span class="cov3" title="2">{
+                                return dnssecStatusActive
+                        }</span>
+
+                        <span class="cov9" title="18">return dnssecStatusDisabled</span>
+                }).(pulumi.StringOutput),
+        }, pulumi.Parent(e))
+        <span class="cov10" title="20">if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to enable DNSSEC: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return dnssec, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">// Package cloudflare provides Cloudflare edge protection infrastructure components.
+package cloudflare
+
+import (
+        "fmt"
+        "strings"
+
+        namer "github.com/davidmontoyago/commodity-namer"
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// EdgeProtection represents a Cloudflare edge protection stack for internet applications.
+type EdgeProtection struct {
+        pulumi.ResourceState
+        namer.Namer
+
+        Upstreams                     []Upstream
+        CloudflareZone                Zone
+        SecurityLevel                 pulumi.StringOutput
+        BrowserCacheTTL               pulumi.IntOutput
+        EdgeCacheTTLSeconds           pulumi.IntOutput
+        RateLimitThreshold            pulumi.IntOutput
+        RateLimitPeriodSeconds        pulumi.IntOutput
+        MitigationTimeoutSeconds      pulumi.IntOutput
+        RateLimitMode                 pulumi.StringOutput
+        TLSEncryptionMode             pulumi.StringOutput
+        MinTLSVersion                 pulumi.StringOutput
+        AlwaysUseHTTPS                pulumi.BoolOutput
+        TLS13Enabled                  pulumi.BoolOutput
+        BrowserCheckEnabled           pulumi.BoolOutput
+        HSTSEnabled                   pulumi.BoolOutput
+        AutomaticHTTPSRewritesEnabled pulumi.BoolOutput
+        HotlinkProtectionEnabled      pulumi.BoolOutput
+        DNSSECEnabled                 pulumi.BoolOutput
+        URLNormalizationType          pulumi.StringOutput
+        URLNormalizationScope         pulumi.StringOutput
+        DDoSAttackNotificationsEmail  string
+        BotFightModeEnabled           bool
+        ZeroTrust                     *ZeroTrust
+        Labels                        map[string]string
+
+        name string
+
+        // Core resources
+        zone               *cloudflare.Zone
+        upstreamDNSRecords []*cloudflare.DnsRecord
+        zoneSettings       []*cloudflare.ZoneSetting
+        rateLimitRuleset   *cloudflare.Ruleset
+        ddosL7Ruleset      *cloudflare.Ruleset
+        wafCustomRuleset   *cloudflare.Ruleset
+        cacheRuleset       *cloudflare.Ruleset
+        redirectRuleset    *cloudflare.Ruleset
+        configRuleset      *cloudflare.Ruleset
+        transformRuleset   *cloudflare.Ruleset
+        freeTierRulesCount pulumi.IntOutput
+
+        ddosAttackNotifications *cloudflare.NotificationPolicy
+        botManagement           *cloudflare.BotManagement
+        dnssec                  *cloudflare.ZoneDnssec
+        urlNormalization        *cloudflare.UrlNormalizationSettings
+
+        // Zero Trust resources
+        tunnel              *cloudflare.ZeroTrustTunnelCloudflared
+        tunnelConfig        *cloudflare.ZeroTrustTunnelCloudflaredConfig
+        tunnelToken         pulumi.StringOutput
+        accessApplications  map[string]*cloudflare.ZeroTrustAccessApplication
+        accessPolicies      map[string][]*cloudflare.ZeroTrustAccessPolicy
+        accessServiceTokens map[string][]*cloudflare.ZeroTrustAccessServiceToken
+}
+
+// NewEdgeProtection creates a new EdgeProtection instance with the provided configuration.
+func NewEdgeProtection(ctx *pulumi.Context, name string, args *EdgeProtectionArgs, opts ...pulumi.ResourceOption) (*EdgeProtection, error) <span class="cov9" title="26">{
+        if len(args.Upstreams) == 0 </span><span class="cov1" title="1">{
+                return nil, fmt.Errorf("upstreams are required")
+        }</span>
+        <span class="cov9" title="25">if args.CloudflareZone.CloudflareAccountID == "" </span><span class="cov1" title="1">{
+                return nil, fmt.Errorf("cloudflare account ID is required")
+        }</span>
+        <span class="cov9" title="24">if err := validateZeroTrust(args); err != nil </span><span class="cov4" title="4">{
+                return nil, err
+        }</span>
+
+        <span class="cov9" title="20">edgeProtection := &amp;EdgeProtection{
+                Namer:                         namer.New(name),
+                Upstreams:                     args.Upstreams,
+                CloudflareZone:                args.CloudflareZone,
+                SecurityLevel:                 setDefaultString(args.SecurityLevel, "medium"),
+                BrowserCacheTTL:               setDefaultInt(args.BrowserCacheTTL, 14400),       // 4 hours
+                EdgeCacheTTLSeconds:           setDefaultInt(args.EdgeCacheTTLSeconds, 2419200), // 28 days
+                RateLimitPeriodSeconds:        setDefaultInt(nil, 10),                           // Free tier requires 10 seconds
+                MitigationTimeoutSeconds:      setDefaultInt(nil, 10),                           // Free tier requires 10 seconds
+                RateLimitThreshold:            setDefaultInt(args.RateLimitThreshold, 60),       // 60 requests per 10s period
+                RateLimitMode:                 setDefaultString(args.RateLimitMode, "block"),
+                TLSEncryptionMode:             setDefaultString(args.TLSEncryptionMode, "strict"),
+                MinTLSVersion:                 setDefaultString(args.MinTLSVersion, "1.2"),
+                AlwaysUseHTTPS:                setDefaultBool(args.AlwaysUseHTTPS, true),
+                TLS13Enabled:                  setDefaultBool(args.TLS13Enabled, true),
+                BrowserCheckEnabled:           setDefaultBool(args.BrowserCheckEnabled, true),
+                HSTSEnabled:                   setDefaultBool(args.HSTSEnabled, true),
+                AutomaticHTTPSRewritesEnabled: setDefaultBool(args.AutomaticHTTPSRewritesEnabled, true),
+                HotlinkProtectionEnabled:      setDefaultBool(args.HotlinkProtectionEnabled, false),
+                DNSSECEnabled:                 setDefaultBool(args.DNSSECEnabled, false),
+                URLNormalizationType:          setDefaultString(args.URLNormalizationType, "cloudflare"),
+                URLNormalizationScope:         setDefaultString(args.URLNormalizationScope, "both"),
+                DDoSAttackNotificationsEmail:  args.DDoSAttackNotificationsEmail,
+                BotFightModeEnabled:           args.BotFightModeEnabled,
+                ZeroTrust:                     args.ZeroTrust,
+                Labels:                        args.Labels,
+
+                name: name,
+        }
+
+        err := ctx.RegisterComponentResource("pulumi-cloudflare-free-waf:cloudflare:EdgeProtection", name, edgeProtection, opts...)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to register component resource: %w", err)
+        }</span>
+
+        // Deploy the infrastructure
+        <span class="cov9" title="20">err = edgeProtection.deploy(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to deploy edge protection: %w", err)
+        }</span>
+
+        <span class="cov9" title="20">outputs := pulumi.Map{
+                "cloudflare_zone_id":                          edgeProtection.zone.ID(),
+                "cloudflare_zone_name":                        edgeProtection.zone.Name,
+                "cloudflare_zone_status":                      edgeProtection.zone.Status,
+                "cloudflare_zone_name_servers":                edgeProtection.zone.NameServers,
+                "cloudflare_upstream_dns_record_count":        pulumi.Int(len(edgeProtection.upstreamDNSRecords)),
+                "cloudflare_rate_limit_ruleset_id":            edgeProtection.rateLimitRuleset.ID(),
+                "cloudflare_ddos_l7_ruleset_id":               edgeProtection.ddosL7Ruleset.ID(),
+                "cloudflare_waf_custom_ruleset_id":            edgeProtection.wafCustomRuleset.ID(),
+                "cloudflare_cache_ruleset_id":                 edgeProtection.cacheRuleset.ID(),
+                "cloudflare_redirect_ruleset_id":              edgeProtection.redirectRuleset.ID(),
+                "cloudflare_config_ruleset_id":                edgeProtection.configRuleset.ID(),
+                "cloudflare_transform_ruleset_id":             edgeProtection.transformRuleset.ID(),
+                "cloudflare_ruleset_rules_count":              edgeProtection.freeTierRulesCount,
+                "cloudflare_bot_fight_mode_enabled":           pulumi.Bool(edgeProtection.BotFightModeEnabled),
+                "cloudflare_hsts_enabled":                     edgeProtection.HSTSEnabled,
+                "cloudflare_automatic_https_rewrites_enabled": edgeProtection.AutomaticHTTPSRewritesEnabled,
+                "cloudflare_hotlink_protection_enabled":       edgeProtection.HotlinkProtectionEnabled,
+                "cloudflare_dnssec_enabled":                   edgeProtection.DNSSECEnabled,
+                "cloudflare_url_normalization_type":           edgeProtection.URLNormalizationType,
+                "cloudflare_url_normalization_scope":          edgeProtection.URLNormalizationScope,
+        }
+
+        if edgeProtection.dnssec != nil </span><span class="cov9" title="20">{
+                outputs["cloudflare_dnssec_status"] = edgeProtection.dnssec.Status
+                outputs["cloudflare_dnssec_ds"] = edgeProtection.dnssec.Ds
+                outputs["cloudflare_dnssec_key_tag"] = edgeProtection.dnssec.KeyTag
+                outputs["cloudflare_dnssec_algorithm"] = edgeProtection.dnssec.Algorithm
+                outputs["cloudflare_dnssec_digest_type"] = edgeProtection.dnssec.DigestType
+                outputs["cloudflare_dnssec_digest"] = edgeProtection.dnssec.Digest
+        }</span>
+
+        // The tunnel token is intentionally not registered. Use GetTunnelToken().
+        <span class="cov9" title="20">if edgeProtection.tunnel != nil </span><span class="cov5" title="5">{
+                outputs["cloudflare_tunnel_id"] = edgeProtection.tunnel.ID()
+        }</span>
+        <span class="cov9" title="20">outputs["cloudflare_access_application_count"] = pulumi.Int(len(edgeProtection.accessApplications))
+        for domain, app := range edgeProtection.accessApplications </span><span class="cov5" title="5">{
+                outputs[fmt.Sprintf("cloudflare_access_aud_%s", strings.ReplaceAll(domain, ".", "_"))] = app.Aud
+        }</span>
+
+        <span class="cov9" title="20">err = ctx.RegisterResourceOutputs(edgeProtection, outputs)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to register resource outputs: %w", err)
+        }</span>
+
+        <span class="cov9" title="20">return edgeProtection, nil</span>
+}
+
+// deploy provisions all the resources for the Cloudflare edge protection.
+func (e *EdgeProtection) deploy(ctx *pulumi.Context) error <span class="cov9" title="20">{
+        // 1. Create DNS Zone
+        zone, err := e.createZone(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create zone: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.zone = zone
+
+        // 1b. Configure DNSSEC zone signing status.
+        dnssec, err := e.enableDNSSEC(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to configure DNSSEC: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.dnssec = dnssec
+
+        // 1c. Configure URL normalization so WAF/Rules evaluation (and, by default, the origin)
+        // see a consistent, decoded URL.
+        urlNormalization, err := e.configureURLNormalization(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to configure URL normalization: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.urlNormalization = urlNormalization
+
+        // 1d. Create a Cloudflare Tunnel when any upstream uses it.
+        if hasTunnelUpstreams(e.Upstreams) </span><span class="cov5" title="5">{
+                tunnel, err := e.createTunnel(ctx)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to create tunnel: %w", err)
+                }</span>
+                <span class="cov5" title="5">e.tunnel = tunnel</span>
+        }
+
+        // 2. Create DNS records for each upstream
+        <span class="cov9" title="20">upstreamDNSRecords, err := e.createDNSRecords(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create upstream DNS records: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.upstreamDNSRecords = upstreamDNSRecords
+
+        // 2b. Create Access applications, then route tunnel upstreams.
+        err = e.deployZeroTrust(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to deploy zero trust resources: %w", err)
+        }</span>
+
+        // 3. Configure SSL/TLS settings
+        <span class="cov9" title="20">zoneSettings, err := e.configureTLSSettings(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to configure TLS settings: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.zoneSettings = zoneSettings
+
+        // 4. Create rate limiting rules
+        rateLimitRuleset, err := e.createRateLimitRuleset(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create rate limit rule: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.rateLimitRuleset = rateLimitRuleset
+
+        // 5. Create DDoS protection rules
+        ddosL7Ruleset, err := e.createDDoSProtectionRules(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create DDoS protection rules: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.ddosL7Ruleset = ddosL7Ruleset
+
+        // 6. Create custom WAF rules.
+        // Predefined best-practice managed rulesets are provided by default.
+        // See: https://developers.cloudflare.com/waf/managed-rules/
+        wafCustomRuleset, err := e.createWAFCustomRules(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create WAF custom rules: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.wafCustomRuleset = wafCustomRuleset
+
+        // 7. Create traffic optimization rules
+        cacheRuleset, redirectRuleset, configRuleset, err := e.createOptimizationRules(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create optimization rules: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.cacheRuleset = cacheRuleset
+        e.redirectRuleset = redirectRuleset
+        e.configRuleset = configRuleset
+
+        // 8. Create X-Real-Client-IP request header transformation rules.
+        transformRuleset, err := e.createXRealClientIPHeaderTransformRules(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create request header transformation rules: %w", err)
+        }</span>
+        <span class="cov9" title="20">e.transformRuleset = transformRuleset
+
+        // Count total number of free-tier rules
+        pulumi.All(
+                cacheRuleset.Rules,
+                redirectRuleset.Rules,
+                configRuleset.Rules,
+                transformRuleset.Rules,
+                wafCustomRuleset.Rules,
+                ddosL7Ruleset.Rules,
+                rateLimitRuleset.Rules,
+        ).ApplyT(func(rules []interface{}) error </span><span class="cov9" title="20">{
+                freeRules := flattenRulesetRules(rules)
+                e.freeTierRulesCount = pulumi.Int(len(freeRules)).ToIntOutput()
+
+                return nil
+        }</span>)
+
+        // 9. Optionally enable Bot Fight Mode.
+        <span class="cov9" title="20">if e.BotFightModeEnabled </span><span class="cov1" title="1">{
+                botManagement, err := e.enableBotFightMode(ctx, zone)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to enable bot fight mode: %w", err)
+                }</span>
+                <span class="cov1" title="1">e.botManagement = botManagement</span>
+        }
+
+        // 10. Create DDoS attack notifications
+        <span class="cov9" title="20">if e.DDoSAttackNotificationsEmail != "" </span><span class="cov1" title="1">{
+                ddosAttackNotifications, err := e.setupDDoSAttackNotifications(ctx, e.DDoSAttackNotificationsEmail)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to create DDoS attack notifications: %w", err)
+                }</span>
+                <span class="cov1" title="1">e.ddosAttackNotifications = ddosAttackNotifications</span>
+        }
+
+        <span class="cov9" title="20">return nil</span>
+}
+
+// deployZeroTrust creates Access applications and the tunnel ingress config.
+func (e *EdgeProtection) deployZeroTrust(ctx *pulumi.Context) error <span class="cov9" title="20">{
+        e.accessApplications = map[string]*cloudflare.ZeroTrustAccessApplication{}
+        e.accessPolicies = map[string][]*cloudflare.ZeroTrustAccessPolicy{}
+        e.accessServiceTokens = map[string][]*cloudflare.ZeroTrustAccessServiceToken{}
+
+        for _, upstream := range e.Upstreams </span><span class="cov9" title="23">{
+                if upstream.Access == nil </span><span class="cov8" title="18">{
+                        continue</span>
+                }
+                <span class="cov5" title="5">access, err := e.createAccessApplication(ctx, upstream)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to create access application: %w", err)
+                }</span>
+                <span class="cov5" title="5">e.accessApplications[upstream.DomainURL] = access.application
+                e.accessPolicies[upstream.DomainURL] = access.policies
+                e.accessServiceTokens[upstream.DomainURL] = access.serviceTokens</span>
+        }
+
+        <span class="cov9" title="20">if e.tunnel == nil </span><span class="cov8" title="15">{
+                return nil
+        }</span>
+
+        <span class="cov5" title="5">tunnelConfig, err := e.createTunnelConfig(ctx, e.tunnel)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create tunnel config: %w", err)
+        }</span>
+        <span class="cov5" title="5">e.tunnelConfig = tunnelConfig
+        e.tunnelToken = e.newTunnelToken(ctx, e.tunnel)
+
+        return nil</span>
+}
+
+// validateZeroTrust validates connector and Access settings of each upstream.
+func validateZeroTrust(args *EdgeProtectionArgs) error <span class="cov9" title="24">{
+        for _, upstream := range args.Upstreams </span><span class="cov10" title="27">{
+                switch upstream.Connector </span>{
+                case "", ConnectorDNS:<span class="cov8" title="16"></span>
+                case ConnectorTunnel:<span class="cov7" title="10">
+                        if upstream.OriginURL == nil </span><span class="cov1" title="1">{
+                                return fmt.Errorf("origin URL is required for tunnel upstream %s", upstream.DomainURL)
+                        }</span>
+                default:<span class="cov1" title="1">
+                        return fmt.Errorf("invalid connector %q for upstream %s", upstream.Connector, upstream.DomainURL)</span>
+                }
+
+                <span class="cov9" title="25">if upstream.Access == nil </span><span class="cov8" title="18">{
+                        continue</span>
+                }
+                <span class="cov6" title="7">if len(upstream.Access.AllowedEmails)+len(upstream.Access.AllowedEmailDomains)+len(upstream.Access.ServiceTokens) == 0 </span><span class="cov1" title="1">{
+                        return fmt.Errorf("access for upstream %s requires allowed emails, email domains or service tokens", upstream.DomainURL)
+                }</span>
+                <span class="cov5" title="6">if isTunnelUpstream(upstream) &amp;&amp; (args.ZeroTrust == nil || args.ZeroTrust.TeamName == "") </span><span class="cov1" title="1">{
+                        return fmt.Errorf("zero trust team name is required for tunnel upstream %s with access", upstream.DomainURL)
+                }</span>
+        }
+
+        <span class="cov9" title="20">return nil</span>
+}
+
+func hasTunnelUpstreams(upstreams []Upstream) bool <span class="cov9" title="20">{
+        for _, upstream := range upstreams </span><span class="cov9" title="20">{
+                if isTunnelUpstream(upstream) </span><span class="cov5" title="5">{
+                        return true
+                }</span>
+        }
+
+        <span class="cov8" title="15">return false</span>
+}
+
+// Getter methods for accessing internal resources
+
+// GetZone returns the Cloudflare Zone resource.
+func (e *EdgeProtection) GetZone() *cloudflare.Zone <span class="cov1" title="1">{
+        return e.zone
+}</span>
+
+// GetUpstreamDNSRecords returns the upstream DNS records resource.
+func (e *EdgeProtection) GetUpstreamDNSRecords() []*cloudflare.DnsRecord <span class="cov4" title="4">{
+        return e.upstreamDNSRecords
+}</span>
+
+// GetZoneSettings returns the zone settings override resource.
+func (e *EdgeProtection) GetZoneSettings() []*cloudflare.ZoneSetting <span class="cov1" title="1">{
+        return e.zoneSettings
+}</span>
+
+// GetRateLimitRuleset returns the rate limit ruleset resource.
+func (e *EdgeProtection) GetRateLimitRuleset() *cloudflare.Ruleset <span class="cov2" title="2">{
+        return e.rateLimitRuleset
+}</span>
+
+// GetDDoSL7Ruleset returns the DDoS L7 protection ruleset resource.
+func (e *EdgeProtection) GetDDoSL7Ruleset() *cloudflare.Ruleset <span class="cov1" title="1">{
+        return e.ddosL7Ruleset
+}</span>
+
+// GetWAFCustomRuleset returns the WAF custom ruleset resource.
+func (e *EdgeProtection) GetWAFCustomRuleset() *cloudflare.Ruleset <span class="cov1" title="1">{
+        return e.wafCustomRuleset
+}</span>
+
+// GetCacheRuleset returns the cache optimization ruleset resource.
+func (e *EdgeProtection) GetCacheRuleset() *cloudflare.Ruleset <span class="cov1" title="1">{
+        return e.cacheRuleset
+}</span>
+
+// GetRedirectRuleset returns the redirect ruleset resource.
+func (e *EdgeProtection) GetRedirectRuleset() *cloudflare.Ruleset <span class="cov1" title="1">{
+        return e.redirectRuleset
+}</span>
+
+// GetConfigurationRuleset returns the configuration ruleset resource.
+func (e *EdgeProtection) GetConfigurationRuleset() *cloudflare.Ruleset <span class="cov1" title="1">{
+        return e.configRuleset
+}</span>
+
+// GetRequestHeaderTransformRuleset returns the request header transform ruleset resource.
+func (e *EdgeProtection) GetRequestHeaderTransformRuleset() *cloudflare.Ruleset <span class="cov1" title="1">{
+        return e.transformRuleset
+}</span>
+
+// GetDDoSAttackNotifications returns the DDoS attack notification policy resource.
+func (e *EdgeProtection) GetDDoSAttackNotifications() *cloudflare.NotificationPolicy <span class="cov1" title="1">{
+        return e.ddosAttackNotifications
+}</span>
+
+// GetBotManagement returns the bot management resource.
+func (e *EdgeProtection) GetBotManagement() *cloudflare.BotManagement <span class="cov1" title="1">{
+        return e.botManagement
+}</span>
+
+// GetDNSSEC returns the DNSSEC resource when enabled.
+func (e *EdgeProtection) GetDNSSEC() *cloudflare.ZoneDnssec <span class="cov2" title="2">{
+        return e.dnssec
+}</span>
+
+// GetURLNormalizationSettings returns the URL normalization settings resource.
+func (e *EdgeProtection) GetURLNormalizationSettings() *cloudflare.UrlNormalizationSettings <span class="cov0" title="0">{
+        return e.urlNormalization
+}</span>
+
+// GetTunnel returns the Cloudflare Tunnel resource when any upstream uses ConnectorTunnel.
+func (e *EdgeProtection) GetTunnel() *cloudflare.ZeroTrustTunnelCloudflared <span class="cov4" title="4">{
+        return e.tunnel
+}</span>
+
+// GetTunnelConfig returns the tunnel ingress configuration resource.
+func (e *EdgeProtection) GetTunnelConfig() *cloudflare.ZeroTrustTunnelCloudflaredConfig <span class="cov4" title="4">{
+        return e.tunnelConfig
+}</span>
+
+// GetTunnelToken returns the secret token cloudflared uses to run the tunnel.
+// Only set when any upstream uses ConnectorTunnel.
+// Pass it to the origin cloud's secret store; do not export it as a stack output.
+func (e *EdgeProtection) GetTunnelToken() pulumi.StringOutput <span class="cov1" title="1">{
+        return e.tunnelToken
+}</span>
+
+// GetAccessApplications returns the Access applications keyed by upstream domain.
+func (e *EdgeProtection) GetAccessApplications() map[string]*cloudflare.ZeroTrustAccessApplication <span class="cov4" title="4">{
+        return e.accessApplications
+}</span>
+
+// GetAccessPolicies returns the Access policies keyed by upstream domain.
+func (e *EdgeProtection) GetAccessPolicies() map[string][]*cloudflare.ZeroTrustAccessPolicy <span class="cov2" title="2">{
+        return e.accessPolicies
+}</span>
+
+// GetAccessServiceTokens returns the Access service tokens keyed by upstream domain.
+func (e *EdgeProtection) GetAccessServiceTokens() map[string][]*cloudflare.ZeroTrustAccessServiceToken <span class="cov2" title="2">{
+        return e.accessServiceTokens
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// setupDDoSAttackNotifications sets up email notifications for DDoS attacks
+//
+// Free plan only supports email notifications.
+//
+// See: https://developers.cloudflare.com/notifications/
+func (e *EdgeProtection) setupDDoSAttackNotifications(ctx *pulumi.Context, email string) (*cloudflare.NotificationPolicy, error) <span class="cov8" title="1">{
+        policyName := e.NewResourceName("ddos-attack", "notification-policy", 63)
+        ddosNotificationPolicy, err := cloudflare.NewNotificationPolicy(ctx, policyName, &amp;cloudflare.NotificationPolicyArgs{
+                AccountId: pulumi.String(e.CloudflareZone.CloudflareAccountID),
+                AlertType: pulumi.String("dos_attack_l7"), // dos*attack*l7 ???
+                Mechanisms: &amp;cloudflare.NotificationPolicyMechanismsArgs{
+                        Emails: cloudflare.NotificationPolicyMechanismsEmailArray{
+                                &amp;cloudflare.NotificationPolicyMechanismsEmailArgs{
+                                        Id: pulumi.String(email),
+                                },
+                        },
+                },
+                Name:        pulumi.String(policyName),
+                Description: pulumi.String("DDoS attack notifications."),
+                Filters:     &amp;cloudflare.NotificationPolicyFiltersArgs{},
+
+                Enabled: pulumi.Bool(true),
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create DDoS attack notification policy: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return ddosNotificationPolicy, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// createOptimizationRules applies all the traffic optimization rules.
+func (e *EdgeProtection) createOptimizationRules(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, *cloudflare.Ruleset, *cloudflare.Ruleset, error) <span class="cov10" title="20">{
+
+        // 1. Create cache ruleset
+        cacheRuleset, err := e.createCacheRules(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, nil, nil, fmt.Errorf("failed to create cache ruleset: %w", err)
+        }</span>
+
+        // 2. Create redirect ruleset
+        <span class="cov10" title="20">redirectRuleset, err := e.createRedirectRules(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, nil, nil, fmt.Errorf("failed to create redirect ruleset: %w", err)
+        }</span>
+
+        // 3. Create configuration ruleset
+        <span class="cov10" title="20">configRuleset, err := e.createConfigurationRules(ctx, zone)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, nil, nil, fmt.Errorf("failed to create configuration ruleset: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return cacheRuleset, redirectRuleset, configRuleset, nil</span>
+}
+
+// createConfigurationRules creates configuration rules (replaces security settings page rule) to:
+// - set security level
+// - enable browser integrity check
+//
+// See: https://developers.cloudflare.com/rules/configuration-rules/
+func (e *EdgeProtection) createConfigurationRules(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, error) <span class="cov10" title="20">{
+
+        // See: https://developers.cloudflare.com/rules/configuration-rules/create-api/#basic-rule-settings
+        configRuleset, err := cloudflare.NewRuleset(ctx, e.NewResourceName("config-ruleset", "optimization", 63), &amp;cloudflare.RulesetArgs{
+                ZoneId:      zone.ID(),
+                Name:        pulumi.String("Configuration Rules"),
+                Kind:        pulumi.String("zone"),
+                Phase:       pulumi.String("http_config_settings"),
+                Description: pulumi.String("Zone configuration overrides for security and optimization"),
+                Rules: cloudflare.RulesetRuleArray{
+                        // Security level configuration (replaces SecurityLevel page rule setting)
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action:      pulumi.String("set_config"),
+                                Expression:  pulumi.String("true"), // Apply to all requests
+                                Description: pulumi.String("Set security level and browser checks"),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        // Security level equivalent
+                                        SecurityLevel: e.SecurityLevel,
+                                        // Browser integrity check
+                                        Bic: e.BrowserCheckEnabled,
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+                },
+        }, pulumi.Parent(e))
+
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create configuration ruleset: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return configRuleset, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package cloudflare
+
+import (
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// Helper functions for setting defaults
+func setDefaultString(input pulumi.StringInput, defaultValue string) pulumi.StringOutput <span class="cov9" title="120">{
+        if input == nil </span><span class="cov9" title="113">{
+                return pulumi.String(defaultValue).ToStringOutput()
+        }</span>
+
+        <span class="cov4" title="7">return input.ToStringOutput()</span>
+}
+
+func setDefaultInt(input pulumi.IntInput, defaultValue int) pulumi.IntOutput <span class="cov9" title="100">{
+        if input == nil </span><span class="cov9" title="94">{
+                return pulumi.Int(defaultValue).ToIntOutput()
+        }</span>
+
+        <span class="cov4" title="6">return input.ToIntOutput()</span>
+}
+
+func setDefaultBool(input pulumi.BoolInput, defaultValue bool) pulumi.BoolOutput <span class="cov10" title="140">{
+        if input == nil </span><span class="cov9" title="131">{
+                return pulumi.Bool(defaultValue).ToBoolOutput()
+        }</span>
+
+        <span class="cov5" title="9">return input.ToBoolOutput()</span>
+}
+
+func flattenRulesetRules(rules []interface{}) []cloudflare.RulesetRule <span class="cov6" title="20">{
+        var allRules []cloudflare.RulesetRule
+        for _, item := range rules </span><span class="cov10" title="140">{
+                rules := item.([]cloudflare.RulesetRule)
+                allRules = append(allRules, rules...)
+        }</span>
+
+        <span class="cov6" title="20">return allRules</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// createRateLimitRules creates modern rate limiting rules (replaces legacy RateLimit).
+// Only 1 rule in the phase http_ratelimit can be used under the free tier.
+// See:
+// https://developers.cloudflare.com/waf/rate-limiting-rules/#availability
+func (e *EdgeProtection) createRateLimitRuleset(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, error) <span class="cov10" title="20">{
+        rateLimitRuleset, err := cloudflare.NewRuleset(ctx, e.NewResourceName("rate-limit-ruleset", "ddos-custom", 63), &amp;cloudflare.RulesetArgs{
+                ZoneId:      zone.ID(),
+                Name:        pulumi.String("Rate Limiting Rules"),
+                Kind:        pulumi.String("zone"),
+                Phase:       pulumi.String("http_ratelimit"),
+                Description: pulumi.String("Rate limiting for DDoS protection and abuse prevention"),
+                // maximum number of rules in the phase http_ratelimit is 1
+                Rules: cloudflare.RulesetRuleArray{
+                        // General rate limiting rule
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action:      e.RateLimitMode,
+                                Expression:  pulumi.String("true"), // Apply to all requests
+                                Description: pulumi.String("General rate limiting for DDoS protection"),
+                                Ratelimit: &amp;cloudflare.RulesetRuleRatelimitArgs{
+                                        Characteristics: pulumi.StringArray{
+                                                // Rate limit by source IP
+                                                pulumi.String("ip.src"),
+                                                // Mandatory characteristic for all rate limiting rules to
+                                                // ensure counters are not shared across data centers
+                                                pulumi.String("cf.colo.id"),
+                                        },
+                                        Period: e.RateLimitPeriodSeconds.ApplyT(func(rateLimitPeriod int) int </span><span class="cov10" title="20">{
+                                                return rateLimitPeriod
+                                        }</span>).(pulumi.IntOutput),
+                                        RequestsPerPeriod: e.RateLimitThreshold.ApplyT(func(rateLimitThreshold int) int <span class="cov10" title="20">{
+                                                return rateLimitThreshold
+                                        }</span>).(pulumi.IntOutput),
+                                        MitigationTimeout: e.MitigationTimeoutSeconds.ApplyT(func(rateLimitTimeout int) int <span class="cov10" title="20">{
+                                                return rateLimitTimeout
+                                        }</span>).(pulumi.IntOutput),
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+                },
+        }, pulumi.Parent(e))
+        <span class="cov10" title="20">if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create rate limit ruleset: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return rateLimitRuleset, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package cloudflare
+
+import (
+        "fmt"
+        "strings"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// createRedirectRules creates modern redirect rules (replaces legacy HTTPS page rule)
+func (e *EdgeProtection) createRedirectRules(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, error) <span class="cov9" title="20">{
+        rules := make(cloudflare.RulesetRuleArray, 0, len(e.Upstreams)*2)
+        for _, upstream := range e.Upstreams </span><span class="cov10" title="23">{
+                rules = append(rules,
+                        &amp;cloudflare.RulesetRuleArgs{
+                                // Redirect www to root
+                                // See: https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/
+                                Action:      pulumi.String("redirect"),
+                                Expression:  pulumi.Sprintf(`http.host eq "www.%s"`, upstream.DomainURL),
+                                Description: pulumi.Sprintf("Redirect www.%s to %s domain", upstream.DomainURL, upstream.DomainURL),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        FromValue: &amp;cloudflare.RulesetRuleActionParametersFromValueArgs{
+                                                PreserveQueryString: pulumi.Bool(true),
+                                                StatusCode:          pulumi.Int(301),
+                                                TargetUrl: &amp;cloudflare.RulesetRuleActionParametersFromValueTargetUrlArgs{
+                                                        Value: pulumi.Sprintf(`https://%s${request.uri}`, upstream.DomainURL),
+                                                },
+                                        },
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+                        &amp;cloudflare.RulesetRuleArgs{
+                                // Redirect trailing slashes for SEO
+                                Action: pulumi.String("redirect"),
+                                Expression: pulumi.Sprintf("(%s)", strings.Join([]string{
+                                        `ends_with(http.request.uri.path, "/")`,             // Ends with /
+                                        `(http.request.uri.path ne "/")`,                    // Not root path
+                                        `(not starts_with(http.request.uri.path, "/api/"))`, // Doesn't start
+                                }, " and ")),
+                                Description: pulumi.String("Remove trailing slashes for SEO"),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        FromValue: &amp;cloudflare.RulesetRuleActionParametersFromValueArgs{
+                                                PreserveQueryString: pulumi.Bool(true),
+                                                StatusCode:          pulumi.Int(301),
+                                                TargetUrl: &amp;cloudflare.RulesetRuleActionParametersFromValueTargetUrlArgs{
+                                                        Expression: pulumi.String(`substring(http.request.uri.path,0,-1)`),
+                                                },
+                                        },
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+                        // TODO add configurable geo location rules
+                        // See: https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-all-country/
+                )
+        }</span>
+
+        // See: https://developers.cloudflare.com/rules/url-forwarding/
+        <span class="cov9" title="20">redirectRuleset, err := cloudflare.NewRuleset(ctx, e.NewResourceName("redirect-ruleset", "optimization", 63), &amp;cloudflare.RulesetArgs{
+                ZoneId:      zone.ID(),
+                Name:        pulumi.String("HTTPS Redirect Rules"),
+                Kind:        pulumi.String("zone"),
+                Phase:       pulumi.String("http_request_dynamic_redirect"),
+                Description: pulumi.String("Force HTTPS and handle redirects"),
+                Rules:       rules,
+        }, pulumi.Parent(e))
+
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create redirect ruleset: %w", err)
+        }</span>
+
+        <span class="cov9" title="20">return redirectRuleset, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+const (
+        // hstsMaxAgeSeconds configures HSTS for one year.
+        hstsMaxAgeSeconds = 31536000
+        settingOn         = "on"
+        settingOff        = "off"
+)
+
+// configureTLSSettings configures SSL/TLS settings for the zone.
+func (e *EdgeProtection) configureTLSSettings(ctx *pulumi.Context, zone *cloudflare.Zone) ([]*cloudflare.ZoneSetting, error) <span class="cov10" title="20">{
+        // 1. SSL/TLS Encryption Mode
+        // There are edge certificates and origin certificates.
+        // Edge certs are between the browser and Cloudflare proxies. These are automatically provisioned.
+        // Origin certs are between Cloudflare and the app.
+        // See:
+        // - https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/
+        // - https://developers.cloudflare.com/ssl/concepts/#ssltls-certificate
+        sslModeSetting, err := cloudflare.NewZoneSetting(ctx, e.NewResourceName("ssl-mode", "tls", 63), &amp;cloudflare.ZoneSettingArgs{
+                ZoneId:    zone.ID(),
+                SettingId: pulumi.String("ssl"), // Setting name for encryption mode
+                Value:     e.TLSEncryptionMode,  // "off", "flexible", "full", "strict"
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure SSL mode: %w", err)
+        }</span>
+
+        // 2. Minimum TLS Version
+        <span class="cov10" title="20">minTLSSetting, err := cloudflare.NewZoneSetting(ctx, e.NewResourceName("min-tls", "tls", 63), &amp;cloudflare.ZoneSettingArgs{
+                ZoneId:    zone.ID(),
+                SettingId: pulumi.String("min_tls_version"), // Individual setting
+                Value:     e.MinTLSVersion,                  // "1.0", "1.1", "1.2", "1.3"
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure minimum TLS version: %w", err)
+        }</span>
+
+        // 3. TLS 1.3 Support
+        <span class="cov10" title="20">tls13Setting, err := cloudflare.NewZoneSetting(ctx, e.NewResourceName("tls13", "tls", 63), &amp;cloudflare.ZoneSettingArgs{
+                ZoneId:    zone.ID(),
+                SettingId: pulumi.String("tls_1_3"), // Note: tls_1_3, not tls_13
+                Value: e.TLS13Enabled.ApplyT(func(enabled bool) string </span><span class="cov10" title="20">{
+                        if enabled </span><span class="cov10" title="20">{
+                                return settingOn
+                        }</span>
+
+                        <span class="cov0" title="0">return settingOff</span>
+                }).(pulumi.StringOutput),
+        }, pulumi.Parent(e))
+        <span class="cov10" title="20">if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure TLS 1.3: %w", err)
+        }</span>
+
+        // 4. Always Use HTTPS
+        // Redirects HTTP requests to HTTPS.
+        // Note: this is different from automatic_https_rewrites, which rewrites mixed-content
+        // asset URLs in page HTML from http:// to https:// when supported.
+        // See:
+        // - https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/
+        // - https://developers.cloudflare.com/ssl/edge-certificates/additional-options/automatic-https-rewrites/
+        <span class="cov10" title="20">alwaysHTTPSSetting, err := cloudflare.NewZoneSetting(ctx, e.NewResourceName("always-https", "tls", 63), &amp;cloudflare.ZoneSettingArgs{
+                ZoneId:    zone.ID(),
+                SettingId: pulumi.String("always_use_https"),
+                Value: e.AlwaysUseHTTPS.ApplyT(func(enabled bool) string </span><span class="cov10" title="20">{
+                        if enabled </span><span class="cov10" title="20">{
+                                return settingOn
+                        }</span>
+
+                        <span class="cov0" title="0">return settingOff</span>
+                }).(pulumi.StringOutput),
+        }, pulumi.Parent(e))
+        <span class="cov10" title="20">if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure Always Use HTTPS: %w", err)
+        }</span>
+
+        // 5. Automatic HTTPS Rewrites
+        <span class="cov10" title="20">autoHTTPSRewritesSetting, err := cloudflare.NewZoneSetting(ctx, e.NewResourceName("auto-https-rewrites", "tls", 63), &amp;cloudflare.ZoneSettingArgs{
+                ZoneId:    zone.ID(),
+                SettingId: pulumi.String("automatic_https_rewrites"),
+                Value: e.AutomaticHTTPSRewritesEnabled.ApplyT(func(enabled bool) string </span><span class="cov10" title="20">{
+                        if enabled </span><span class="cov9" title="19">{
+                                return settingOn
+                        }</span>
+
+                        <span class="cov1" title="1">return settingOff</span>
+                }).(pulumi.StringOutput),
+        }, pulumi.Parent(e))
+        <span class="cov10" title="20">if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure Automatic HTTPS Rewrites: %w", err)
+        }</span>
+
+        // 6. Hotlink Protection (off by default)
+        <span class="cov10" title="20">hotlinkProtectionSetting, err := cloudflare.NewZoneSetting(ctx, e.NewResourceName("hotlink-protection", "tls", 63), &amp;cloudflare.ZoneSettingArgs{
+                ZoneId:    zone.ID(),
+                SettingId: pulumi.String("hotlink_protection"),
+                Value: e.HotlinkProtectionEnabled.ApplyT(func(enabled bool) string </span><span class="cov10" title="20">{
+                        if enabled </span><span class="cov1" title="1">{
+                                return settingOn
+                        }</span>
+
+                        <span class="cov9" title="19">return settingOff</span>
+                }).(pulumi.StringOutput),
+        }, pulumi.Parent(e))
+        <span class="cov10" title="20">if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure Hotlink Protection: %w", err)
+        }</span>
+
+        // 7. Strict Transport Security (HSTS)
+        // Cloudflare API "security_header" requires nested strict transport security fields.
+        // See:
+        // - https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/
+        // - https://www.pulumi.com/registry/packages/cloudflare/api-docs/zonesetting/
+        <span class="cov10" title="20">hstsSetting, err := cloudflare.NewZoneSetting(ctx, e.NewResourceName("hsts", "tls", 63), &amp;cloudflare.ZoneSettingArgs{
+                ZoneId:    zone.ID(),
+                SettingId: pulumi.String("security_header"),
+                Value: e.HSTSEnabled.ApplyT(func(enabled bool) interface{} </span><span class="cov10" title="20">{
+                        return map[string]interface{}{
+                                "strictTransportSecurity": map[string]interface{}{
+                                        "enabled":           enabled,
+                                        "includeSubdomains": true,
+                                        "maxAge":            hstsMaxAgeSeconds,
+                                        "nosniff":           true,
+                                        "preload":           false,
+                                },
+                        }
+                }</span>).(pulumi.AnyOutput),
+        }, pulumi.Parent(e))
+        <span class="cov10" title="20">if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure HSTS security header: %w", err)
+        }</span>
+
+        // 8. Automatic universal certificates for all domains.
+        // Automatic, no configuration needed. Ensure domain is added to Cloudflare
+        // and it will automatically get Universal certs.
+        //
+        // Automatically provisioned certs covers:
+        // - Zone apex (e.g., example.com)
+        // - All first-level subdomains (e.g., subdomain.example.com)
+        //
+        // Cloudflare chooses the certificate authority (CA) and it can change anytime.
+        // See:
+        // - https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/enable-universal-ssl/
+
+        <span class="cov10" title="20">return []*cloudflare.ZoneSetting{
+                sslModeSetting,
+                minTLSSetting,
+                tls13Setting,
+                alwaysHTTPSSetting,
+                autoHTTPSRewritesSetting,
+                hotlinkProtectionSetting,
+                hstsSetting,
+        }, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// createXRealClientIPHeaderTransformRules creates the request header transformation rule
+// that sets X-Real-Client-IP and geolocation headers from Cloudflare trusted fields.
+//
+// Uses 1 rule of the 10 Transform Rules available under free tier.
+// See: https://developers.cloudflare.com/rules/transform/
+func (e *EdgeProtection) createXRealClientIPHeaderTransformRules(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, error) <span class="cov10" title="20">{
+        transformRuleset, err := cloudflare.NewRuleset(ctx, e.NewResourceName("request-header-transform-ruleset", "optimization", 63), &amp;cloudflare.RulesetArgs{
+                ZoneId:      zone.ID(),
+                Name:        pulumi.String("Request Header Transform Rules"),
+                Kind:        pulumi.String("zone"),
+                Phase:       pulumi.String("http_request_late_transform"),
+                Description: pulumi.String("Set trusted client IP header for origin services"),
+                Rules: cloudflare.RulesetRuleArray{
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action:      pulumi.String("rewrite"),
+                                Expression:  pulumi.String("true"),
+                                Description: pulumi.String("Set trusted client IP and geolocation headers for origin services"),
+                                ActionParameters: &amp;cloudflare.RulesetRuleActionParametersArgs{
+                                        Headers: cloudflare.RulesetRuleActionParametersHeadersMap{
+                                                // ===== Client IP and geolocation headers =====
+
+                                                // Single client IP address (IPv4 or IPv6), sourced from Cloudflare trusted ip.src.
+                                                "x-real-client-ip": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation: pulumi.String("set"),
+                                                        // Prefer Cloudflare's trusted ip.src over parsing X-Forwarded-For,
+                                                        // which can include intermediary/provided values and is easier to spoof.
+                                                        Expression: pulumi.String("to_string(ip.src)"),
+                                                },
+                                                // ISO 3166-1 Alpha-2 country code (for example, "US").
+                                                "x-real-client-country": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.country"),
+                                                },
+                                                // Two-letter continent code (for example, "NA", "EU").
+                                                "x-real-client-continent": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.continent"),
+                                                },
+                                                // City name derived from Cloudflare geolocation (for example, "Chicago").
+                                                "x-real-client-city": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.city"),
+                                                },
+                                                // Region or state name (for example, "Illinois").
+                                                "x-real-client-region": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.region"),
+                                                },
+                                                // Region code (for example, "IL").
+                                                "x-real-client-region-code": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.region_code"),
+                                                },
+                                                // Postal or ZIP code (for example, "60601").
+                                                "x-real-client-postal-code": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.postal_code"),
+                                                },
+                                                // DMA/metro code for US markets (for example, "602").
+                                                "x-real-client-metro-code": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.metro_code"),
+                                                },
+                                                // Latitude as a decimal string (for example, "37.78044").
+                                                "x-real-client-lat": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.lat"),
+                                                },
+                                                // Longitude as a decimal string (for example, "-122.42413").
+                                                "x-real-client-lon": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.lon"),
+                                                },
+                                                // IANA timezone name (for example, "America/Chicago").
+                                                "x-real-client-timezone": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("ip.src.timezone.name"),
+                                                },
+
+                                                // ===== TLS and connection headers =====
+
+                                                // TLS protocol version used by the client (for example, "TLSv1.3").
+                                                "x-real-client-tls-version": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("cf.tls_version"),
+                                                },
+                                                // TLS cipher suite selected for the client connection.
+                                                "x-real-client-tls-cipher": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("cf.tls_cipher"),
+                                                },
+                                                // TLS ClientHello message length as a decimal string.
+                                                "x-real-client-tls-client-hello-length": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("to_string(cf.tls_client_hello_length)"),
+                                                },
+                                                // Base64-encoded 32-byte random value from the TLS handshake.
+                                                "x-real-client-tls-client-random": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("cf.tls_client_random"),
+                                                },
+                                                // SHA-1 fingerprint of TLS client extensions (big-endian).
+                                                "x-real-client-tls-client-extensions-sha1": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("cf.tls_client_extensions_sha1"),
+                                                },
+                                                // SHA-1 fingerprint of TLS client extensions (little-endian).
+                                                "x-real-client-tls-client-extensions-sha1-le": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("cf.tls_client_extensions_sha1_le"),
+                                                },
+                                                // SHA-1 fingerprint of client cipher list in received order.
+                                                "x-real-client-tls-client-ciphers-sha1": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("cf.tls_client_ciphers_sha1"),
+                                                },
+
+                                                // ===== QUIC/TCP protocol and RTT headers =====
+
+                                                // TCP round-trip time in milliseconds as a decimal string.
+                                                "x-real-client-rtt": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("to_string(cf.timings.client_tcp_rtt_msec)"),
+                                                },
+                                                // QUIC round-trip time in milliseconds as a decimal string (HTTP/3 only).
+                                                "x-real-client-quic-rtt": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("to_string(cf.timings.client_quic_rtt_msec)"),
+                                                },
+                                                // Client transport protocol where true indicates TCP and false indicates QUIC.
+                                                "x-real-client-tcp": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("to_string(cf.edge.client_tcp)"),
+                                                },
+                                                // Estimated layer-4 delivery rate in bytes per second as a decimal string.
+                                                "x-real-client-delivery-rate": &amp;cloudflare.RulesetRuleActionParametersHeadersArgs{
+                                                        Operation:  pulumi.String("set"),
+                                                        Expression: pulumi.String("to_string(cf.edge.l4.delivery_rate)"),
+                                                },
+                                        },
+                                },
+                                Enabled: pulumi.Bool(true),
+                        },
+                },
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create request header transform ruleset: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return transformRuleset, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package cloudflare
+
+import (
+        "fmt"
+        "net/url"
+        "regexp"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+const (
+        // Remotely-managed tunnel: ingress rules live in Cloudflare, not in a local config file.
+        tunnelConfigSource = "cloudflare"
+        // Tunnel CNAME target domain. See: https://developers.cloudflare.com/tunnel/routing/
+        tunnelCNAMEDomain = "cfargotunnel.com"
+        // Required last ingress rule for requests matching no hostname.
+        tunnelCatchAllService = "http_status:404"
+)
+
+// createTunnel creates a remotely-managed Cloudflare Tunnel shared by all tunnel upstreams.
+// See: https://www.pulumi.com/registry/packages/cloudflare/api-docs/zerotrusttunnelcloudflared/
+func (e *EdgeProtection) createTunnel(ctx *pulumi.Context) (*cloudflare.ZeroTrustTunnelCloudflared, error) <span class="cov4" title="5">{
+        var tunnelSecret pulumi.StringPtrInput
+        if e.ZeroTrust != nil &amp;&amp; e.ZeroTrust.TunnelSecret != nil </span><span class="cov1" title="1">{
+                tunnelSecret = e.ZeroTrust.TunnelSecret.ToStringOutput().ToStringPtrOutput()
+        }</span>
+
+        <span class="cov4" title="5">tunnelName := e.NewResourceName("tunnel", "zt", 63)
+        tunnel, err := cloudflare.NewZeroTrustTunnelCloudflared(ctx, tunnelName, &amp;cloudflare.ZeroTrustTunnelCloudflaredArgs{
+                AccountId:    pulumi.String(e.CloudflareZone.CloudflareAccountID),
+                Name:         pulumi.String(tunnelName),
+                ConfigSrc:    pulumi.String(tunnelConfigSource),
+                TunnelSecret: tunnelSecret,
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create tunnel: %w", err)
+        }</span>
+
+        <span class="cov4" title="5">return tunnel, nil</span>
+}
+
+// createTunnelConfig routes each tunnel upstream hostname to its origin.
+// Upstreams with Access get cloudflared-side validation of the Access JWT.
+// See: https://www.pulumi.com/registry/packages/cloudflare/api-docs/zerotrusttunnelcloudflaredconfig/
+func (e *EdgeProtection) createTunnelConfig(ctx *pulumi.Context, tunnel *cloudflare.ZeroTrustTunnelCloudflared) (*cloudflare.ZeroTrustTunnelCloudflaredConfig, error) <span class="cov4" title="5">{
+        ingresses := cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArray{}
+        for _, upstream := range e.Upstreams </span><span class="cov5" title="8">{
+                if !isTunnelUpstream(upstream) </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov5" title="8">ingresses = append(ingresses, e.newTunnelIngresses(upstream)...)</span>
+        }
+        <span class="cov4" title="5">ingresses = append(ingresses, cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArgs{
+                Service: pulumi.String(tunnelCatchAllService),
+        })
+
+        config, err := cloudflare.NewZeroTrustTunnelCloudflaredConfig(ctx, e.NewResourceName("tunnel", "zt-config", 63), &amp;cloudflare.ZeroTrustTunnelCloudflaredConfigArgs{
+                AccountId: pulumi.String(e.CloudflareZone.CloudflareAccountID),
+                TunnelId:  tunnel.ID(),
+                Source:    pulumi.String(tunnelConfigSource),
+                Config: &amp;cloudflare.ZeroTrustTunnelCloudflaredConfigConfigArgs{
+                        Ingresses: ingresses,
+                },
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create tunnel config: %w", err)
+        }</span>
+
+        <span class="cov4" title="5">return config, nil</span>
+}
+
+// newTunnelIngresses returns the ingress rules for an upstream.
+// Access-protected paths get their own rule (evaluated first) requiring a valid Access JWT.
+func (e *EdgeProtection) newTunnelIngresses(upstream Upstream) cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArray <span class="cov5" title="8">{
+        originHost := upstream.OriginURL.ToStringOutput().ApplyT(originHostname).(pulumi.StringOutput)
+
+        newIngress := func(path pulumi.StringPtrInput, access cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressOriginRequestAccessPtrInput) cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArgs </span><span class="cov6" title="11">{
+                return cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArgs{
+                        Hostname: pulumi.String(upstream.DomainURL),
+                        Path:     path,
+                        Service:  upstream.OriginURL,
+                        OriginRequest: &amp;cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressOriginRequestArgs{
+                                // Cross-cloud origins (e.g. Cloud Run) route by Host and SNI.
+                                HttpHostHeader:   originHost,
+                                OriginServerName: originHost,
+                                Access:           access,
+                        },
+                }
+        }</span>
+
+        <span class="cov5" title="8">app, protected := e.accessApplications[upstream.DomainURL]
+        if !protected || app == nil </span><span class="cov4" title="4">{
+                return cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArray{newIngress(nil, nil)}
+        }</span>
+
+        <span class="cov4" title="4">access := &amp;cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressOriginRequestAccessArgs{
+                AudTags:  pulumi.StringArray{app.Aud},
+                Required: pulumi.Bool(true),
+                TeamName: pulumi.String(e.ZeroTrust.TeamName),
+        }
+
+        // Whole hostname protected
+        if len(upstream.Access.Paths) == 0 </span><span class="cov1" title="1">{
+                return cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArray{newIngress(nil, access)}
+        }</span>
+
+        <span class="cov3" title="3">ingresses := make(cloudflare.ZeroTrustTunnelCloudflaredConfigConfigIngressArray, 0, len(upstream.Access.Paths)+1)
+        for _, path := range upstream.Access.Paths </span><span class="cov3" title="3">{
+                ingresses = append(ingresses, newIngress(pulumi.String(tunnelPathRegex(path)), access))
+        }</span>
+
+        <span class="cov3" title="3">return append(ingresses, newIngress(nil, nil))</span>
+}
+
+// newTunnelToken returns the token cloudflared needs to run the tunnel, marked as secret.
+// See: https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/
+func (e *EdgeProtection) newTunnelToken(ctx *pulumi.Context, tunnel *cloudflare.ZeroTrustTunnelCloudflared) pulumi.StringOutput <span class="cov4" title="5">{
+        token := cloudflare.GetZeroTrustTunnelCloudflaredTokenOutput(ctx, cloudflare.GetZeroTrustTunnelCloudflaredTokenOutputArgs{
+                AccountId: pulumi.String(e.CloudflareZone.CloudflareAccountID),
+                TunnelId:  tunnel.ID(),
+        }, pulumi.Parent(e)).Token()
+
+        // The invoke result is not secret-marked by the SDK.
+        return pulumi.ToSecret(token).(pulumi.StringOutput)
+}</span>
+
+// tunnelCNAMETarget returns the DNS target for hostnames routed through the tunnel.
+func tunnelCNAMETarget(tunnel *cloudflare.ZeroTrustTunnelCloudflared) pulumi.StringOutput <span class="cov5" title="8">{
+        return pulumi.Sprintf("%s.%s", tunnel.ID(), tunnelCNAMEDomain)
+}</span>
+
+// tunnelPathRegex converts an Access path (e.g. "/admin") to a tunnel ingress path regex
+// matching the path and its subpaths.
+func tunnelPathRegex(path string) string <span class="cov3" title="3">{
+        return fmt.Sprintf("^%s(/.*)?$", regexp.QuoteMeta(path))
+}</span>
+
+// originHostname extracts the host of an origin URL (e.g. "backend-abc-uc.a.run.app").
+func originHostname(originURL string) (string, error) <span class="cov5" title="8">{
+        parsed, err := url.Parse(originURL)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("invalid origin URL %q: %w", originURL, err)
+        }</span>
+        <span class="cov5" title="8">if parsed.Hostname() == "" </span><span class="cov1" title="1">{
+                return "", fmt.Errorf("origin URL %q has no host", originURL)
+        }</span>
+
+        <span class="cov5" title="7">return parsed.Hostname(), nil</span>
+}
+
+func isTunnelUpstream(upstream Upstream) bool <span class="cov10" title="57">{
+        return upstream.Connector == ConnectorTunnel
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package cloudflare
+
+import (
+        "fmt"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// configureURLNormalization normalizes incoming request URLs (and, depending on scope, the
+// URL forwarded to the origin) so that WAF/Rules evaluation and the origin see a consistent,
+// decoded URL. This closes common WAF-bypass techniques that rely on percent-encoding,
+// repeated slashes, or backslash path separators.
+// See: https://developers.cloudflare.com/rules/normalization/
+func (e *EdgeProtection) configureURLNormalization(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.UrlNormalizationSettings, error) <span class="cov10" title="20">{
+        urlNormalization, err := cloudflare.NewUrlNormalizationSettings(ctx, e.NewResourceName("url-normalization", "security", 63), &amp;cloudflare.UrlNormalizationSettingsArgs{
+                ZoneId: zone.ID(),
+                Type:   e.URLNormalizationType,
+                Scope:  e.URLNormalizationScope,
+        }, pulumi.Parent(e))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to configure URL normalization: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return urlNormalization, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package cloudflare
+
+import (
+        "fmt"
+        "strings"
+
+        "github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+        "github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+// createWAFCustomRules creates custom WAF rules for apps to customize to their needs.
+//
+// Max 5 WAF rules allowed under free tier.
+//
+// Operator "matches" for expressions is reserved for Business plan and WAF Advanced plan.
+func (e *EdgeProtection) createWAFCustomRules(ctx *pulumi.Context, zone *cloudflare.Zone) (*cloudflare.Ruleset, error) <span class="cov10" title="20">{
+        wafCustomRuleset, err := cloudflare.NewRuleset(ctx, e.NewResourceName("waf-custom-ruleset", "security", 63), &amp;cloudflare.RulesetArgs{
+                ZoneId:      zone.ID(),
+                Name:        pulumi.String("WAF Custom Security Rules"),
+                Kind:        pulumi.String("zone"),
+                Phase:       pulumi.String("http_request_firewall_custom"),
+                Description: pulumi.String("Custom WAF rules for blocking common attacks and malicious traffic"),
+                Rules: cloudflare.RulesetRuleArray{
+                        // Rule 1: Block CMS and WordPress specific paths
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action:      pulumi.String("block"),
+                                Expression:  pulumi.String(generateCMSPathBlockingExpression()),
+                                Description: pulumi.String("Block CMS, WordPress, and application-specific attack vectors"),
+                                Enabled:     pulumi.Bool(true),
+                        },
+
+                        // Rule 2: Block system, configuration, version control paths and malicious user agents
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action: pulumi.String("block"),
+                                Expression: pulumi.Sprintf("(%s) or (%s)",
+                                        generateSystemConfigPathBlockingExpression(),
+                                        generateUserAgentBlockingExpression()),
+                                Description: pulumi.String("Block system files, configuration, version control access, and malicious user agents"),
+                                Enabled:     pulumi.Bool(true),
+                        },
+
+                        // Rule 3: Block admin panels, backup files, and sensitive areas
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action:      pulumi.String("block"),
+                                Expression:  pulumi.String(generateAdminBackupPathBlockingExpression()),
+                                Description: pulumi.String("Block admin panels, backup files, and sensitive directories"),
+                                Enabled:     pulumi.Bool(true),
+                        },
+
+                        // Rule 4: Block development, API, and server information paths
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action:      pulumi.String("block"),
+                                Expression:  pulumi.String(generateDevAPIPathBlockingExpression()),
+                                Description: pulumi.String("Block development tools, API endpoints, and server information"),
+                                Enabled:     pulumi.Bool(true),
+                        },
+
+                        // Rule 5: Block dangerous HTTP methods and challenge suspicious behavior
+                        &amp;cloudflare.RulesetRuleArgs{
+                                Action: pulumi.String("managed_challenge"),
+                                Expression: pulumi.Sprintf("(%s)", strings.Join([]string{
+                                        `(http.request.method eq "TRACE")`,
+                                        `(http.request.method eq "TRACK")`,
+                                        `(http.request.method eq "DEBUG")`,
+                                        `(http.request.method eq "CONNECT")`,
+                                        `(http.request.uri.query contains "union select")`,
+                                        `(http.request.uri.query contains "drop table")`,
+                                        `(http.request.uri.query contains "insert into")`,
+                                        `(http.request.uri.query contains "&lt;script")`,
+                                        `(http.request.uri.query contains "javascript:")`,
+                                }, " or ")),
+                                Description: pulumi.String("Challenge dangerous HTTP methods and requests with SQL injection or XSS patterns"),
+                                Enabled:     pulumi.Bool(true),
+                        },
+                },
+        }, pulumi.Parent(e))
+
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create WAF custom ruleset: %w", err)
+        }</span>
+
+        <span class="cov10" title="20">return wafCustomRuleset, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package cloudflare
+
+import (
+        "fmt"
+        "strings"
+)
+
+// WAF Path Blocking Configuration
+// Generated slices for comprehensive web application firewall protection
+
+// WordPressPaths - Paths commonly targeted by attackers in this category
+var WordPressPaths = []string{
+        "/wp-admin/",
+        "/wp-login.php",
+        "/wp-config.php",
+        "/xmlrpc.php",
+        "/wp-includes/",
+        "/wp-content/debug.log",
+        "/wp-json/wp/v2/users",
+        "/wp-cron.php",
+        "/wp-config-sample.php",
+        "/wp-load.php",
+        "/wp-settings.php",
+        "/wp-blog-header.php",
+        "/wp-links-opml.php",
+        "/wp-trackback.php",
+        "/wp-comments-post.php",
+        "/readme.html",
+        "/license.txt",
+}
+
+// DatabaseManagementPaths - Paths commonly targeted by attackers in this category
+var DatabaseManagementPaths = []string{
+        "/phpmyadmin/",
+        "/pma/",
+        "/phpMyAdmin/",
+        "/mysql/",
+        "/myadmin/",
+        "/db/",
+        "/dbadmin/",
+        "/database/",
+        "/adminer.php",
+        "/adminer/",
+        "/sql/",
+        "/mysql-admin/",
+        "/phpMiniAdmin.php",
+        "/mydb/",
+}
+
+// ConfigurationFilePaths - Paths commonly targeted by attackers in this category
+var ConfigurationFilePaths = []string{
+        "/.env",
+        "/.env.local",
+        "/.env.production",
+        "/.env.development",
+        "/.env.staging",
+        "/config.php",
+        "/configuration.php",
+        "/config/",
+        "/settings.php",
+        "/app.config",
+        "/web.config",
+        "/application.properties",
+        "/.htaccess",
+        "/.htpasswd",
+        "/httpd.conf",
+        "/nginx.conf",
+        "/apache.conf",
+}
+
+// VersionControlPaths - Paths commonly targeted by attackers in this category
+var VersionControlPaths = []string{
+        "/.git/",
+        "/.git/HEAD",
+        "/.git/config",
+        "/.git/index",
+        "/.git/objects/",
+        "/.git/refs/",
+        "/.git/logs/",
+        "/.svn/",
+        "/.hg/",
+        "/.bzr/",
+        "/CVS/",
+        "/.gitignore",
+        "/.gitconfig",
+        "/git/",
+        "/.git-credentials",
+}
+
+// AdminPanelPaths - Paths commonly targeted by attackers in this category
+var AdminPanelPaths = []string{
+        "/admin/",
+        "/administrator/",
+        "/admin.php",
+        "/admin.html",
+        "/adminpanel/",
+        "/control/",
+        "/controlpanel/",
+        "/cpanel/",
+        "/dashboard/",
+        "/manage/",
+        "/manager/",
+        "/panel/",
+        "/webadmin/",
+        "/sysadmin/",
+        "/root/",
+        "/superuser/",
+}
+
+// BackupFilePaths - Paths commonly targeted by attackers in this category
+var BackupFilePaths = []string{
+        "/backup/",
+        "/backups/",
+        "/bak/",
+        "/backup.sql",
+        "/backup.zip",
+        "/backup.tar.gz",
+        "/db_backup/",
+        "/site_backup/",
+        "/*.bak",
+        "/*.backup",
+        "/*.old",
+        "/*.orig",
+        "/*.tmp",
+        "/dump/",
+        "/dumps/",
+        "/.backup/",
+}
+
+// DevelopmentTestingPaths - Paths commonly targeted by attackers in this category
+var DevelopmentTestingPaths = []string{
+        "/test/",
+        "/tests/",
+        "/testing/",
+        "/dev/",
+        "/development/",
+        "/debug/",
+        "/tmp/",
+        "/temp/",
+        "/cache/",
+        "/log/",
+        "/logs/",
+        "/error_log",
+        "/access_log",
+        "/phpinfo.php",
+        "/info.php",
+        "/test.php",
+        "/debug.php",
+}
+
+// SystemInformationPaths - Paths commonly targeted by attackers in this category
+var SystemInformationPaths = []string{
+        "/proc/",
+        "/etc/passwd",
+        "/etc/shadow",
+        "/etc/hosts",
+        "/var/log/",
+        "/usr/",
+        "/bin/",
+        "/boot/",
+        "/dev/",
+        "/home/",
+        "/lib/",
+        "/media/",
+        "/mnt/",
+        "/opt/",
+        "/root/",
+        "/sbin/",
+        "/srv/",
+        "/sys/",
+        "/var/",
+}
+
+// APIEndpointPaths - Paths commonly targeted by attackers in this category
+var APIEndpointPaths = []string{
+        "/api/v1/admin",
+        "/api/admin",
+        "/api/config",
+        "/api/users",
+        "/api/user/",
+        "/api/internal/",
+        "/api/private/",
+        "/api/debug/",
+        "/api/test/",
+        "/graphql",
+        "/swagger/",
+        "/swagger-ui/",
+        "/api-docs/",
+        "/openapi.json",
+        "/api/health",
+}
+
+// ApplicationSpecificPaths - Paths commonly targeted by attackers in this category
+var ApplicationSpecificPaths = []string{
+        "/app/",
+        "/application/",
+        "/includes/",
+        "/inc/",
+        "/lib/",
+        "/libraries/",
+        "/vendor/",
+        "/composer.json",
+        "/composer.lock",
+        "/package.json",
+        "/package-lock.json",
+        "/node_modules/",
+        "/.dockerignore",
+        "/Dockerfile",
+        "/docker-compose.yml",
+        "/Makefile",
+}
+
+// ServerFilePaths - Paths commonly targeted by attackers in this category
+var ServerFilePaths = []string{
+        "/server-status",
+        "/server-info",
+        "/status",
+        "/stats/",
+        "/statistics/",
+        "/metrics/",
+        "/health/",
+        "/ping",
+        "/version",
+        "/info",
+        "/.well-known/",
+        "/crossdomain.xml",
+        "/clientaccesspolicy.xml",
+        "/robots.txt",
+        "/sitemap.xml",
+}
+
+// CMSSpecificPaths - Paths commonly targeted by attackers in this category
+var CMSSpecificPaths = []string{
+        "/administrator/",
+        "/components/",
+        "/modules/",
+        "/templates/",
+        "/plugins/",
+        "/libraries/",
+        "/configuration.php",
+        "/sites/default/settings.php",
+        "/sites/default/files/",
+        "/user/",
+        "/admin/config/",
+        "/app/etc/local.xml",
+        "/admin/",
+        "/downloader/",
+        "/concrete/",
+        "/system/",
+        "/fuel/",
+        "/craft/",
+        "/ghost/",
+        "/typo3/",
+}
+
+// PathTraversalPatterns - Paths commonly targeted by attackers in this category
+var PathTraversalPatterns = []string{
+        "../",
+        "%2e%2e",
+        "%2e%2e%2f",
+        "%2e%2e%5c",
+        "....//",
+        "%252e%252e%252f",
+        "%c0%ae%c0%ae%c0%af",
+        "%c1%1c%c1%1c%c1%1c",
+        "..%2f",
+        "..%5c",
+        "..%252f",
+        "..%255c",
+}
+
+// MaliciousUserAgents - User agents commonly used by attackers and bots
+var MaliciousUserAgents = []string{
+        "sqlmap",
+        "nmap",
+        "nikto",
+        "masscan",
+        "dirbuster",
+}
+
+// generateCMSPathBlockingExpression creates WAF expression for CMS and WordPress specific paths
+func generateCMSPathBlockingExpression() string <span class="cov4" title="20">{
+        // Group 1: CMS-related paths (WordPress, CMS-specific, Application-specific)
+        group1Paths := make([]string, 0, len(WordPressPaths)+len(CMSSpecificPaths)+len(ApplicationSpecificPaths))
+        group1Paths = append(group1Paths, WordPressPaths...)
+        group1Paths = append(group1Paths, CMSSpecificPaths...)
+        group1Paths = append(group1Paths, ApplicationSpecificPaths...)
+
+        return generatePathExpression(group1Paths)
+}</span>
+
+// generateSystemConfigPathBlockingExpression creates WAF expression for system and configuration paths
+func generateSystemConfigPathBlockingExpression() string <span class="cov4" title="20">{
+        // Group 2: System, configuration, and version control paths
+        group2Paths := make([]string, 0, len(ConfigurationFilePaths)+len(VersionControlPaths)+len(SystemInformationPaths)+len(PathTraversalPatterns))
+        group2Paths = append(group2Paths, ConfigurationFilePaths...)
+        group2Paths = append(group2Paths, VersionControlPaths...)
+        group2Paths = append(group2Paths, SystemInformationPaths...)
+        group2Paths = append(group2Paths, PathTraversalPatterns...)
+
+        return generatePathExpression(group2Paths)
+}</span>
+
+// generateAdminBackupPathBlockingExpression creates WAF expression for admin and backup paths
+func generateAdminBackupPathBlockingExpression() string <span class="cov4" title="20">{
+        // Group 3: Admin panels, backup files, and database management
+        group3Paths := make([]string, 0, len(AdminPanelPaths)+len(BackupFilePaths)+len(DatabaseManagementPaths))
+        group3Paths = append(group3Paths, AdminPanelPaths...)
+        group3Paths = append(group3Paths, BackupFilePaths...)
+        group3Paths = append(group3Paths, DatabaseManagementPaths...)
+
+        return generatePathExpression(group3Paths)
+}</span>
+
+// generateDevAPIPathBlockingExpression creates WAF expression for development and API paths
+func generateDevAPIPathBlockingExpression() string <span class="cov4" title="20">{
+        // Group 4: Development, testing, API endpoints, and server info
+        group4Paths := make([]string, 0, len(DevelopmentTestingPaths)+len(APIEndpointPaths)+len(ServerFilePaths))
+        group4Paths = append(group4Paths, DevelopmentTestingPaths...)
+        group4Paths = append(group4Paths, APIEndpointPaths...)
+        group4Paths = append(group4Paths, ServerFilePaths...)
+
+        return generatePathExpression(group4Paths)
+}</span>
+
+// generatePathExpression helper function to create WAF expressions from path slices
+func generatePathExpression(paths []string) string <span class="cov5" title="80">{
+        expressions := make([]string, len(paths))
+        for i, path := range paths </span><span class="cov10" title="4180">{
+                expressions[i] = fmt.Sprintf(`(http.request.uri.path contains "%s")`, path)
+        }</span>
+
+        // Join all expressions with "or" and wrap in parentheses
+        <span class="cov5" title="80">return fmt.Sprintf("(%s)", strings.Join(expressions, " or "))</span>
+}
+
+// generateUserAgentBlockingExpression creates WAF expression for blocking malicious user agents
+func generateUserAgentBlockingExpression() string <span class="cov4" title="20">{
+        // Additional user agent checks
+        additionalChecks := []string{
+                `(http.user_agent eq "")`,
+                `(len(http.user_agent) &lt; 10)`,
+        }
+
+        // Create slice with correct total capacity
+        totalExpressions := make([]string, 0, len(MaliciousUserAgents)+len(additionalChecks))
+
+        // Add user agent expressions
+        for _, agent := range MaliciousUserAgents </span><span class="cov5" title="100">{
+                totalExpressions = append(totalExpressions, fmt.Sprintf(`(http.user_agent contains "%s")`, agent))
+        }</span>
+
+        // Add additional checks
+        <span class="cov4" title="20">totalExpressions = append(totalExpressions, additionalChecks...)
+
+        // Join all expressions with "or" and wrap in parentheses
+        return fmt.Sprintf("(%s)", strings.Join(totalExpressions, " or "))</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
